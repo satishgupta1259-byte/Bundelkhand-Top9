@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BUNDELKHAND TOP9 | घरेलू जरूरतें</title>
+<style>
+:root{--g:#13834b;--d:#075b35;--p:#eaf7ef;--ink:#183629;--muted:#64756b}
+*{box-sizing:border-box}body{margin:0;background:#f6faf7;color:var(--ink);font-family:Arial,"Noto Sans Devanagari",sans-serif}
+header{position:sticky;top:0;background:#fff;z-index:5;box-shadow:0 2px 12px #1232}.bar{max-width:1100px;margin:auto;padding:13px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:900;color:var(--d)}.brand small{display:block;font-size:11px;letter-spacing:1px;color:var(--muted);margin-top:3px}
+input,select,textarea{font:inherit}.search{flex:1;min-width:170px;max-width:450px;padding:12px;border:1px solid #d5e7da;border-radius:11px;background:#f9fcfa}
+button{border:0;border-radius:11px;background:var(--g);color:white;padding:11px 15px;font-weight:700;cursor:pointer}
+.hero{max-width:1068px;margin:20px auto;padding:26px 22px;border-radius:20px;background:linear-gradient(115deg,#075b35,#1b9b5c);color:white;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hero h1{font-size:clamp(25px,5vw,39px);margin:0 0 8px}.hero p{line-height:1.6;margin:0 0 15px;color:#e8fff0}.hero .art{font-size:65px}
+main{max-width:1068px;margin:auto;padding:0 16px 35px}.heading{display:flex;justify-content:space-between;align-items:center;margin:23px 0 12px}.heading h2{font-size:21px;margin:0}.heading span{font-size:12px;color:var(--muted)}
+.cats{display:flex;gap:9px;overflow:auto;padding-bottom:5px}.cat{background:white;color:var(--d);border:1px solid #dcebe0;white-space:nowrap}.cat.active{background:var(--p);border-color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.item{background:white;border:1px solid #e1ede4;border-radius:15px;padding:11px;box-shadow:0 3px 12px #0c4a2410}.pic{height:112px;background:var(--p);border-radius:11px;display:grid;place-items:center;font-size:50px}.item h3{font-size:15px;margin:10px 0 4px}.price{font-size:18px;color:var(--d);font-weight:900}.unit{font-size:12px;color:var(--muted);font-weight:400}.item button{width:100%;margin-top:9px}
+.note{margin-top:18px;padding:14px;border:1px solid #dcebe0;background:#fff;border-radius:13px;color:#53685b;font-size:13px;line-height:1.6}
+footer{text-align:center;padding:22px;background:#eaf5ed;color:#64756b;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#0007;z-index:10;align-items:center;justify-content:center;padding:14px}.panel{background:white;border-radius:17px;padding:19px;width:min(460px,100%);max-height:90vh;overflow:auto}.close{float:right;background:#edf5ef;color:var(--d)}.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e6eee8}.field{width:100%;padding:11px;border:1px solid #d4e6d9;border-radius:10px;margin:6px 0 12px}.small{font-size:12px;color:var(--muted);line-height:1.5}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.hero{margin:13px 10px}.hero .art{font-size:48px}.pic{height:96px}.bar{gap:8px}.search{order:3;max-width:none;flex-basis:100%}}
+</style></head>
+<body>
+<header><div class="bar">
+<div class="brand">BUNDELKHAND TOP9<small>GHAR KI ZAROORAT · MAHOBA</small></div>
+<input class="search" id="search" placeholder="सब्जी, राशन, तेल, मसाले खोजें..." oninput="render()">
+<button onclick="openCart()">🛒 कार्ट (<span id="count">0</span>)</button>
+</div></header>
+<section class="hero"><div><h1>घर की हर जरूरत, अब एक जगह!</h1><p>ताज़ी सब्जियां, राशन, तेल, मसाले और रोजमर्रा की घरेलू चीजें<br>महोबा में घर तक मंगवाएं।</p><button style="background:white;color:#075b35" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">सामान देखें</button></div><div class="art">🛒🥬</div></section>
+<main>
+<div class="heading"><h2>सामान की कैटेगरी</h2><span>केवल घरेलू जरूरतें</span></div>
+<div class="cats" id="cats">
+<button class="cat active" onclick="setCat('सभी')">सभी</button>
+<button class="cat" onclick="setCat('सब्जियां')">🥬 सब्जियां</button>
+<button class="cat" onclick="setCat('राशन')">🌾 राशन</button>
+<button class="cat" onclick="setCat('तेल')">🫙 तेल</button>
+<button class="cat" onclick="setCat('मसाले')">🌶️ मसाले</button>
+
+<button class="cat" onclick="setCat('घरेलू सामान')">🧹 घरेलू सामान</button>
+</div>
+<div class="heading" id="products"><h2>उपलब्ध सामान</h2><span>डेमो कीमतें</span></div>
+<div class="grid" id="grid"></div>
+<div class="note"><b>जरूरी जानकारी:</b> यह शुरुआती डेमो है। कीमतें और स्टॉक उदाहरण के लिए हैं। </div>
+</main>
+<footer>© 2026 BUNDELKHAND TOP9 · महोबा, उत्तर प्रदेश<br>डेमो वेबसाइट — वास्तविक ऑर्डर/पेमेंट अभी सक्रिय नहीं हैं।</footer>
+<div class="modal" id="cartModal"><div class="panel"><button class="close" onclick="hide('cartModal')">बंद करें ✕</button><h2>आपका कार्ट</h2><div id="cartRows"></div><div class="line"><b>कुल रकम</b><b id="total">₹0</b></div><button style="width:100%;margin-top:12px" onclick="checkout()">डिलीवरी जानकारी भरें</button></div></div>
+<div class="modal" id="orderModal"><div class="panel"><button class="close" onclick="hide('orderModal')">बंद करें ✕</button><h2>डिलीवरी पता</h2><form onsubmit="submitDemo(event)">
+<label>नाम</label><input class="field" required placeholder="आपका नाम">
+<label>मोबाइल नंबर</label><input class="field" required pattern="[0-9]{10}" inputmode="numeric" placeholder="10 अंकों का नंबर">
+<label>महोबा का पूरा पता</label><textarea class="field" rows="3" required placeholder="मोहल्ला/गांव, वार्ड, लैंडमार्क"></textarea>
+<label>पेमेंट</label><select class="field"><option>Cash on Delivery (डेमो)</option><option disabled>ऑनलाइन पेमेंट (जल्द आएगा)</option></select>
+<p class="small">सबमिट करने पर यह केवल डेमो दिखाएगा। असली ऑर्डर अभी नहीं जाएगा।</p><button style="width:100%">डेमो ऑर्डर करें</button></form></div></div>
+<script>
+const items=[
+['टमाटर','सब्जियां',30,'1 किलो','🍅'],['आलू','सब्जियां',25,'1 किलो','🥔'],['प्याज','सब्जियां',35,'1 किलो','🧅'],['हरी मिर्च','सब्जियां',20,'250 ग्राम','🌶️'],
+['गेहूं का आटा','राशन',180,'5 किलो','🌾'],['चावल','राशन',220,'5 किलो','🍚'],['अरहर दाल','राशन',140,'1 किलो','🫘'],['चीनी','राशन',48,'1 किलो','🧂'],
+['सरसों तेल','तेल',165,'1 लीटर','🫙'],['रिफाइंड तेल','तेल',145,'1 लीटर','🛢️'],
+['हल्दी पाउडर','मसाले',35,'100 ग्राम','🟡'],['लाल मिर्च पाउडर','मसाले',45,'100 ग्राम','🌶️'],['धनिया पाउडर','मसाले',35,'100 ग्राम','🟤'],['जीरा','मसाले',55,'100 ग्राम','🌿'],
+
+['नहाने का साबुन','घरेलू सामान',35,'1 पीस','🧼'],['डिटर्जेंट पाउडर','घरेलू सामान',60,'1 किलो','🫧'],['फिनाइल','घरेलू सामान',75,'1 लीटर','🧹']
+].map((x,i)=>({id:i+1,name:x[0],cat:x[1],price:x[2],unit:x[3],emoji:x[4]}));
+let category='सभी',cart={};
+function render(){let q=document.getElementById('search').value.trim().toLowerCase();let a=items.filter(p=>(category==='सभी'||p.cat===category)&&p.name.toLowerCase().includes(q));document.getElementById('grid').innerHTML=a.map(p=>`<article class="item"><div class="pic">${p.emoji}</div><h3>${p.name}</h3><div class="price">₹${p.price} <span class="unit">/ ${p.unit}</span></div><div class="small">${p.cat}</div><button onclick="add(${p.id})">कार्ट में डालें</button></article>`).join('')||'<p>इस खोज में सामान नहीं मिला।</p>'}
+function setCat(c){category=c;document.querySelectorAll('.cat').forEach(b=>b.classList.toggle('active',b.textContent.includes(c)||(c==='सभी'&&b.textContent==='सभी')));render()}
+function add(id){cart[id]=(cart[id]||0)+1;document.getElementById('count').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function openCart(){let rows=Object.entries(cart);document.getElementById('cartRows').innerHTML=rows.map(([id,n])=>{let p=items.find(x=>x.id==id);return `<div class="line"><span>${p.emoji} ${p.name} × ${n}</span><b>₹${p.price*n}</b></div>`}).join('')||'<p>कार्ट खाली है।</p>';document.getElementById('total').textContent='₹'+rows.reduce((s,[id,n])=>s+items.find(p=>p.id==id).price*n,0);document.getElementById('cartModal').style.display='flex'}
+function hide(id){document.getElementById(id).style.display='none'}
+function checkout(){if(!Object.keys(cart).length){alert('पहले सामान कार्ट में डालें।');return}hide('cartModal');document.getElementById('orderModal').style.display='flex'}
+function submitDemo(e){e.preventDefault();alert('यह केवल डेमो है। असली ऑर्डर भेजने की सुविधा वेबसाइट लाइव होने पर जोड़ी जाएगी।');cart={};document.getElementById('count').textContent='0';hide('orderModal');e.target.reset()}
+render();
+</script></body></html>
